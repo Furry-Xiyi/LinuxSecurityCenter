@@ -201,5 +201,21 @@ function createMicaWallpaperReader({ nativeImage, screen, platform = process.pla
   return read;
 }
 
-module.exports = { createMicaWallpaperReader, gsettingsValue, sourceFor };
+// Movement is replaceable state. Limit IPC to one in-flight position, and
+// replace any pending position instead of asking the renderer to replay it.
+function createWallpaperPlacementMailbox(send) {
+  let sequence=0, inflight=0, latest;
+  const flush=()=>{
+    if (inflight || latest===undefined) return;
+    const value=latest; latest=undefined;
+    inflight=++sequence;
+    send(value,inflight);
+  };
+  return {
+    offer(value) { latest=value; flush(); },
+    ack(ticket) { if (ticket!==inflight||!inflight) return; inflight=0; flush(); },
+    reset() { latest=undefined; inflight=0; },
+  };
+}
+module.exports = { createWallpaperPlacementMailbox, createMicaWallpaperReader, gsettingsValue, sourceFor };
 

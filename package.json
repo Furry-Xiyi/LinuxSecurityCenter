@@ -1,6 +1,6 @@
 {
   "name": "linux-security-center",
-  "version": "2026.1216.3",
+  "version": "2026.1216.17",
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",
@@ -12,15 +12,10 @@
   },
   "dependencies": {
     "vue": "3.5.39",
-    "winuionweb": "https://github.com/Furry-Xiyi/WinUIonWeb/releases/download/v2026.1216.3.0/winuionweb-2026.1216.3.tgz"
+    "winuionweb": "https://github.com/Furry-Xiyi/WinUIonWeb/releases/download/v2026.1216.4-motion.1/winuionweb-2026.1216.4-motion.1.tgz"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.0.7",
     "vite": "8.1.4"
-  },
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Furry-Xiyi/LinuxSecurityCenter.git"
   }
 }

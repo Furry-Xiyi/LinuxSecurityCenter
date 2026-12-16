@@ -2,7 +2,6 @@
 <component type="desktop-application">
   <id>io.github.furryxiyi.LinuxSecurityCenter</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>MIT</project_license>
   <name>Linux Security Center</name>
   <name xml:lang="zh">Linux 安全中心</name>
   <summary>Review local security status and run on-demand file scans</summary>
@@ -14,7 +13,105 @@
   <launchable type="desktop-id">linux-security-center.desktop</launchable>
   <icon type="stock">linux-security-center</icon>
   <categories><category>System</category><category>Security</category></categories>
-  <releases><release version="2026.1216.3" date="2026-12-16"><description><p>First public release: on-demand scanning, local firewall and device status, single-instance startup, and WinUI themes.</p><p xml:lang="zh">首个公开版本：按需扫描、本地防火墙和设备状态、单实例启动与 WinUI 主题。</p></description></release></releases>
+  <releases>
+    <release version="2026.1216.17" date="2026-12-16"><description><p>Coalesces stale wallpaper positions during window movement.</p></description></release>
+    <release version="2026.1216.16" date="2026-12-16"><description><p>Uses a retained wallpaper texture and earlier viewport updates while moving the window.</p></description></release>
+    <release version="2026.1216.15" date="2026-12-16"><description><p>Waits for the shown window to settle and gives fast launches a brief visible startup logo.</p></description></release>
+    <release version="2026.1216.14" date="2026-12-16"><description><p>Prevents the startup icon from jumping after its first visible frame.</p></description></release>
+    <release version="2026.1216.13" date="2026-12-16"><description><p>Centers the startup icon in the full native window.</p></description></release>
+    <release version="2026.1216.12" date="2026-12-16"><description><p>Home category icons now use the WinUI control accent.</p></description></release>
+    <release version="2026.1216.11" date="2026-12-16"><description><p>Activates the current Security Center window when launched again.</p><p xml:lang="zh">重复打开时唤回现有安全中心窗口，不创建第二个实例。</p></description></release>
+    <release version="2026.1216.10" date="2026-12-16"><description><p>Calibrates software Mica against native Windows samples.</p><p xml:lang="zh">对照 Windows 原生材质校准软件合成云母。</p></description></release>
+    <release version="2026.1216.9" date="2026-12-16"><description><p>Subtly brightens standard dark Mica and follows system appearance on the startup screen.</p><p xml:lang="zh">略微提亮普通深色云母；启动画面跟随系统外观，图标居中。</p></description></release>
+    <release version="2026.1216.8" date="2026-12-16"><description><p>Uses the WinUI window coordinate API to anchor Mica to the desktop wallpaper.</p><p xml:lang="zh">使用 WinUI 窗口坐标接口对齐云母壁纸；缺少全局坐标时采用居中取景。</p></description></release>
+    <release version="2026.1216.7" date="2026-12-16"><description><p>Preserves desktop wallpaper color in Mica without replacing WinUI page brushes.</p><p xml:lang="zh">保留云母背景的壁纸色彩，不改 WinUI 页面画刷。</p></description></release>
+    <release version="2026.1216.6" date="2026-12-16"><description><p>Refreshes Mica when the desktop wallpaper changes.</p><p xml:lang="zh">更换系统壁纸后自动刷新云母背景。</p></description></release>
+    <release version="2026.1216.5" date="2026-12-16"><description><p>Uses Mica by default, reads extensionless desktop wallpapers, and keeps the navigation footer inside the window.</p><p xml:lang="zh">默认使用云母背景，支持没有扩展名的桌面壁纸，并修复设置入口被裁剪的问题。</p></description></release>
+    <release version="2026.1216.3" date="2026-12-16"><description><p>Adds native or wallpaper-composited window materials with a solid fallback.</p><p xml:lang="zh">新增窗口云母及桌面亚克力材质，不支持时回退为纯色。</p></description></release>
+    <release version="2026.1216.2" date="2026-12-16"><description><p>Uses the shared WinUI fallback accent text brushes in light and dark themes.</p><p xml:lang="zh">深浅主题使用控件库统一的强调文字回退色。</p></description></release>
+    <release version="1.0.33" date="2026-12-16"><description><p>Updates WinUI on Web to 2026.1216.1 and restores its default hyperlink colors.</p><p xml:lang="zh">升级 WinUI on Web 至 2026.1216.1，并使用新版默认超链接颜色。</p></description></release>
+    <release version="1.0.22" date="2026-12-16"><description><p>Enables touch panning while keeping content at 100% scale.</p><p xml:lang="zh">启用手指拖动滚动，保持内容缩放为 100%。</p></description></release>
+    <release version="1.0.21" date="2026-12-16"><description><p>Centers the page and opens installed parental controls.</p><p xml:lang="zh">修正页面留白，接入系统家长控制。</p></description></release>
+    <release version="1.0.20" date="2026-12-16"><description><p>Restores default tooltips and adds full-scan and protection-history actions.</p><p xml:lang="zh">恢复默认提示，新增完整扫描和保护历史操作。</p></description></release>
+    <release version="1.0.19" date="2026-12-16">
+      <description>
+        <p>Uses shared WinUI tooltips, transparent navigation surfaces, and narrower horizontal gutters.</p>
+        <p xml:lang="zh">统一 WinUI 悬停提示，导航框透明，仅收窄左右边距。</p>
+      </description>
+    </release>
+    <release version="1.0.18" date="2026-12-16">
+      <description>
+        <p>Restores WinUI navigation tooltips and reduces page margins.</p>
+        <p xml:lang="zh">恢复 WinUI 导航悬停提示，并收紧页边距。</p>
+      </description>
+    </release>
+    <release version="1.0.17" date="2026-12-16">
+      <description>
+        <p>Uses WinUI ComboBox to filter protection history.</p>
+        <p xml:lang="zh">保护历史记录使用 WinUI 组合框筛选。</p>
+      </description>
+    </release>
+    <release version="1.0.16" date="2026-12-16">
+      <description>
+        <p>Configures quick scan locations, scheduled scans, monitored folders and automatic FreshClam updates.</p>
+        <p xml:lang="zh">可设置快速扫描范围、定时扫描、文件监测位置和 FreshClam 自动更新。</p>
+      </description>
+    </release>
+    <release version="1.0.15" date="2026-12-16">
+      <description>
+        <p>Edits source-specific firewall rules and manages AppArmor enforcement for eligible profiles.</p>
+        <p xml:lang="zh">直接编辑按来源限制的防火墙规则，并管理符合条件的 AppArmor 策略执行模式。</p>
+      </description>
+    </release>
+    <release version="1.0.14" date="2026-12-16">
+      <description>
+        <p>Uses WinUI text components and scroll viewers throughout security details.</p>
+        <p xml:lang="zh">展开明细使用 WinUI 滚动查看器，页面文字统一采用 WinUI 文本控件。</p>
+      </description>
+    </release>
+    <release version="1.0.13" date="2026-12-16">
+      <description>
+        <p>Adds verified file backup and restore, hardware and sign-in details, local diagnostics export, and on-demand FreshClam updates.</p>
+        <p xml:lang="zh">新增可校验的文件备份与恢复、硬件和登录详情、本地诊断导出及手动病毒库更新。</p>
+      </description>
+    </release>
+    <release version="1.0.12" date="2026-12-16">
+      <description>
+        <p>Adds authenticated firewall inspection, UFW actions, AppArmor profiles and links to installed browser protection settings.</p>
+        <p xml:lang="zh">接通防火墙规则读取、UFW 管理、AppArmor 策略和已安装浏览器的防护设置。</p>
+      </description>
+    </release>
+    <release version="1.0.11" date="2026-12-16">
+      <description>
+        <p>Adds opt-in download monitoring and confirm-to-quarantine and restore workflows.</p>
+        <p xml:lang="zh">新增可选下载监测及经确认后执行的文件隔离与恢复。</p>
+      </description>
+    </release>
+    <release version="1.0.10" date="2026-12-16">
+      <description>
+        <p>Prevents adjacent backup, disk and family settings actions from overlapping.</p>
+        <p xml:lang="zh">修复备份、磁盘与家庭设置的相邻操作重叠。</p>
+      </description>
+    </release>
+    <release version="1.0.9" date="2026-12-16">
+      <description>
+        <p>Adds management pages, firewall rule inspection and links to available system tools. Matches the Gallery fallback accent.</p>
+        <p xml:lang="zh">新增管理页面、防火墙规则查看及可用的系统管理入口。回退强调色与 Gallery 一致。</p>
+      </description>
+    </release>
+    <release version="1.0.8" date="2026-12-15">
+      <description>
+        <p>Uses WinUI fallback accent colors and extends quick scans to user startup and program folders.</p>
+        <p xml:lang="zh">采用 WinUI 回退强调色；快速扫描扩展到用户自启动和程序目录。</p>
+      </description>
+    </release>
+    <release version="1.0.6" date="2026-12-15">
+      <description>
+        <p>Localizes the application and software-center listing in English and Simplified Chinese.</p>
+        <p xml:lang="zh">为应用界面与软件中心信息提供简体中文、英语本地化。</p>
+      </description>
+    </release>
+  </releases>
   <content_rating type="oars-1.1"/>
 </component>
 

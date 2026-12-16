@@ -1,6 +1,6 @@
 'use strict';
 const {app,BrowserWindow,ipcMain,session,Notification,nativeImage,nativeTheme,screen}=require('electron');
-const {createMicaWallpaperReader}=require('./mica-wallpaper.cjs');
+const {createMicaWallpaperReader,createWallpaperPlacementMailbox}=require('./mica-wallpaper.cjs');
 const {createDesktopAcrylicHost}=require('./desktop-acrylic.cjs');
 const ozonePlatform=app.commandLine.getSwitchValue('ozone-platform');
 const waylandSession=process.env.XDG_SESSION_TYPE
@@ -67,6 +67,9 @@ function startupLogoVisible(){
 }
 app.setName(t('Linux 安全中心'));
 app.setPath('userData',path.join(app.getPath('appData'),'linux-security-center'));
+const positions=createWallpaperPlacementMailbox((geometry,ticket)=>{
+  if(window&&!window.isDestroyed()&&!window.webContents.isDestroyed())window.webContents.send('security:material-placement',geometry,ticket);
+});
 const singleInstance=require('./single-instance.cjs').installSingleInstance(app,()=>window,()=>startupPainted);
 if(!singleInstance)return;
 const historyPath=()=>path.join(app.getPath('userData'),'scan-history.json');
@@ -243,6 +246,7 @@ app.whenReady().then(async()=>{
     if(kind==='mica'||kind==='tabbed')return false;
     return materialAcrylic.apply(window,active&&kind==='acrylic',theme,'Base');
   });
+  ipcMain.on('security:material-placement-applied',(e,ticket)=>{try{assertLocal(e);}catch{return;}if(Number.isSafeInteger(ticket))positions.ack(ticket);});
   ipcMain.on('security:startup-ready',e=>{try{assertLocal(e);}catch{return;}startupRendered=true;releaseStartup();});
   ipcMain.on('security:startup-logo-visible',e=>{try{assertLocal(e);}catch{return;}startupLogoVisible();});
   ipcMain.handle('security:dialog-list',(e,id,target)=>{assertLocal(e);return dialogs.list(id,target);});
@@ -422,12 +426,13 @@ app.whenReady().then(async()=>{
     displayPlacementKey=displayKey;
     if(key===positionKey)return;
     positionKey=key;
-    window.webContents.send('security:material-placement',geometry);
+    if(process.platform==='linux')positions.offer(geometry);
+    else window.webContents.send('security:material-placement',geometry);
   };
   // XWayland may update the native bounds before Electron emits a move event.
   // No wallpaper reads, JPEG transfer or composition on this path.
   const placementTimer=process.platform==='linux'&&knowsGlobalWindowOrigin
-    ?setInterval(()=>{if(!window.isDestroyed()&&window.isFocused())emitMaterialPlacement();},16):null;
+    ?setInterval(()=>{if(!window.isDestroyed())emitMaterialPlacement();},8):null;
   placementTimer?.unref();
   window.on('move',emitMaterialPlacement);window.on('resize',emitMaterialPlacement);window.on('show',emitMaterialPlacement);
   window.on('focus',emitMaterialPlacement);window.webContents.on('did-finish-load',()=>{positionKey=undefined;emitMaterialPlacement();});
@@ -438,6 +443,7 @@ app.whenReady().then(async()=>{
   window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
   window.webContents.on('will-navigate',e=>e.preventDefault());
   window.webContents.on('will-attach-webview',e=>e.preventDefault());
+  window.webContents.on('did-start-navigation',(_event,_url,sameDocument,mainFrame)=>{if(mainFrame&&!sameDocument){positions.reset();positionKey=undefined;}});
   const contents=window.webContents;
   window.once('ready-to-show',()=>{
     startupPainted=true;

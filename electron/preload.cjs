@@ -48,6 +48,13 @@ if(process.isMainFrame&&location.protocol==='file:'){
     window.addEventListener('DOMContentLoaded',()=>observer.disconnect(),{once:true});
   }
 }
+const placementListeners=new Set();
+if(process.isMainFrame&&location.protocol==='file:'){
+  ipcRenderer.on('security:material-placement',(_event,geometry,ticket)=>{
+    try{for(const callback of [...placementListeners])callback(geometry);}
+    finally{if(Number.isSafeInteger(ticket))ipcRenderer.send('security:material-placement-applied',ticket);}
+  });
+}
 contextBridge.exposeInMainWorld('securityCenter',Object.freeze({
   locale,
   ...(process.isMainFrame&&location.protocol==='file:'?{materials:Object.freeze({
@@ -55,8 +62,7 @@ contextBridge.exposeInMainWorld('securityCenter',Object.freeze({
     Capabilities:()=>ipcRenderer.invoke('security:material-capabilities'),
     Read:(theme,revision)=>ipcRenderer.invoke('security:material-wallpaper',theme,revision),
     Apply:(kind,theme,active)=>ipcRenderer.invoke('security:material-apply',kind,theme,active),
-    SubscribeGeometry:fn=>{const handler=(_event,geometry)=>fn(geometry);ipcRenderer.on('security:material-placement',handler);
-      return ()=>ipcRenderer.removeListener('security:material-placement',handler);},
+    SubscribeGeometry:fn=>{placementListeners.add(fn);return ()=>placementListeners.delete(fn);},
     Subscribe:fn=>{const handler=()=>fn();ipcRenderer.on('security:material-geometry',handler);return ()=>ipcRenderer.removeListener('security:material-geometry',handler);},
   })}:{}),
   flatpakControl:()=>ipcRenderer.invoke('security:flatpak-control'),

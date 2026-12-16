@@ -42,6 +42,7 @@ export function connectSecurityMaterials(app, owner = window) {
   }
   const cache = new Map();
   const adapter = createWallpaperMicaHostAdapter(base, {
+    CompositorMotion: bridge.Platform === 'linux',
     async Read(_target, theme) {
       const old = cache.get(theme);
       const frame = await bridge.Read(theme, old?.Revision);
