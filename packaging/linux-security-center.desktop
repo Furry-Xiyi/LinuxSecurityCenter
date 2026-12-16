@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=Linux Security Center
+Name[zh]=Linux 安全中心
+Name[zh_CN]=Linux 安全中心
+Name[zh_SG]=Linux 安全中心
+Comment=Review local security and on-demand scan history
+Comment[zh]=查看本机安全状态和按需扫描历史
+Comment[zh_CN]=查看本机安全状态和按需扫描历史
+Comment[zh_SG]=查看本机安全状态和按需扫描历史
+Exec=linux-security-center
+Icon=linux-security-center
+Terminal=false
+Type=Application
+Categories=System;Security;
+

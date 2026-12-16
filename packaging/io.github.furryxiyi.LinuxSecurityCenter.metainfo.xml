@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.furryxiyi.LinuxSecurityCenter</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Linux Security Center</name>
+  <name xml:lang="zh">Linux 安全中心</name>
+  <summary>Review local security status and run on-demand file scans</summary>
+  <summary xml:lang="zh">查看本机安全状态并按需扫描文件</summary>
+  <description>
+    <p>Review device security, firewall status, and protection history. Run on-demand file scans using ClamAV. Supports manual quarantine for eligible detections; it does not enable system-wide real-time blocking.</p>
+    <p xml:lang="zh">查看设备安全性、防火墙状态和保护历史记录，并使用 ClamAV 按需扫描文件。支持手动隔离符合条件的文件，不启用系统级实时拦截。</p>
+  </description>
+  <launchable type="desktop-id">linux-security-center.desktop</launchable>
+  <icon type="stock">linux-security-center</icon>
+  <categories><category>System</category><category>Security</category></categories>
+  <releases><release version="2026.1216.3" date="2026-12-16"><description><p>First public release: on-demand scanning, local firewall and device status, single-instance startup, and WinUI themes.</p><p xml:lang="zh">首个公开版本：按需扫描、本地防火墙和设备状态、单实例启动与 WinUI 主题。</p></description></release></releases>
+  <content_rating type="oars-1.1"/>
+</component>
+

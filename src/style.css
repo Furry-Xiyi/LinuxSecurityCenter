@@ -1,0 +1,179 @@
+:root {
+  --bg:var(--ApplicationPageBackgroundThemeBrush);
+  --ink:var(--TextFillColorPrimary);
+  --secondary:var(--TextFillColorSecondary);
+  --surface:var(--CardBackgroundFillColorDefault);
+  --stroke:var(--CardStrokeColorDefault);
+  --hover:var(--ControlFillColorSecondary);
+  --pressed:var(--ControlFillColorTertiary);
+  font-family:"Segoe UI","Noto Sans CJK SC","Noto Sans SC",sans-serif;
+}
+:root.theme-light{color-scheme:light}
+:root.theme-dark{color-scheme:dark}
+*{box-sizing:border-box} html,body,#app{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink)}
+/* The window owns both rows. Only the navigation/content row fills remaining space. */
+.win-xaml-window.security-window{
+  display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);
+  block-size:100%;min-block-size:0
+}
+.shell{width:100%;height:100%;min-width:0;min-height:0}
+.content-page{height:100%;width:100%;min-height:0;min-width:0}
+.content-scroll{width:100%;height:100%;min-height:0;min-width:0;background:transparent!important;border:0!important}
+.content-scroll .win-scroll-viewer-viewport{overscroll-behavior:contain}
+.content-scroll .scrollbar-track{background:transparent!important;border-color:transparent!important;backdrop-filter:none!important}
+.screen{position:relative;min-width:0;padding-block:30px 50px;padding-inline:clamp(18px,2.55vw,44px);color:var(--ink)}
+.body-frame{width:100%;max-width:1100px;margin-inline:auto}
+.page-heading{margin:0 0 21px}
+.page-heading .page-title{font-size:29px;line-height:1.28;font-weight:600;margin:0 0 14px;letter-spacing:.3px}
+.page-heading p,.panel p,.tile-inner p{color:var(--secondary);margin:0;line-height:1.55}
+.page-heading p{font-size:14px}
+.global-note{margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.overview-tile{min-width:0!important;width:100%;min-height:188px!important;border:1px solid var(--stroke)!important;padding:0!important;background:var(--surface)!important;color:var(--ink)!important;border-radius:4px!important;text-align:left;white-space:normal!important}
+.overview-tile:hover{background:var(--hover)!important}.overview-tile:active{background:var(--pressed)!important}
+.overview-tile .win-button-content{width:100%}
+.tile-inner{width:100%;min-height:184px;display:flex;flex-direction:column;justify-content:space-between;padding:28px 19px 23px;gap:17px;align-items:flex-start}
+.tile-inner h2,.panel h2{font-size:15px;line-height:1.4;font-weight:650;margin:0;overflow-wrap:anywhere}
+.tile-inner p{margin:6px 0 0;font-size:12.5px}
+.tile-icon{position:relative;display:grid;place-items:center;width:52px;height:52px;color:var(--AccentFillColorDefaultBrush);flex-shrink:0}
+.badge{position:absolute;display:grid;place-items:center;right:-7px;bottom:-7px;border:2px solid var(--bg);width:27px;height:27px;border-radius:50%;font-size:17px;font-weight:700;background:#098521;color:white}
+.badge.warn{background:#eab207;color:#1d1600}.badge.danger{background:#c52031}
+.details{display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,23.5%,260px);gap:16px;align-items:start}
+.stack{display:grid;gap:9px;min-width:0}
+.panel{min-width:0;background:var(--surface)!important;border:1px solid var(--stroke)!important;border-radius:4px!important;padding:21px 20px!important;color:var(--ink)}
+.panel h2{display:flex;align-items:center;gap:6px;margin:0 0 20px}
+.panel p,.muted{font-size:13px;margin:0 0 13px;color:var(--secondary)}
+.panel p:last-child{margin-bottom:0}.panel .lead{font-size:14px;color:var(--ink)}
+.panel .scan-primary-status .lead{margin:0}
+.sidebar .panel{padding:12px!important}
+.sidebar .panel h2{margin-bottom:10px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 10px}
+.scan-primary-status{display:grid;align-items:center;min-height:22px;margin-bottom:13px}
+.scan-primary-status .win-progress-bar{width:100%;min-width:0}
+.links{display:grid;justify-items:start;gap:2px}
+.paired-actions{margin-block:0;min-width:0}
+.paired-actions > :is(.win-btn,.win-hyperlink-button){max-inline-size:100%;margin-inline:0}
+.status-footer{color:var(--secondary);font-size:12px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:18px 0 0;min-height:29px}
+.status-footer .win-hyperlink-button{margin:0}
+@media(max-width:1300px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.screen{padding-inline:clamp(14px,2vw,28px)}}
+@media(max-width:1060px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.details{grid-template-columns:1fr}.sidebar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:880px){.screen{padding-block:18px 35px;padding-inline:14px}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:465px){.screen{padding-block:14px 30px;padding-inline:10px}.sidebar{grid-template-columns:1fr}.tile-inner{min-height:158px;padding:20px 12px 14px}.overview-tile{min-height:162px!important}.tile-icon{width:45px;height:49px}.panel{padding:17px 14px!important}}
+@media(max-width:350px){.tiles{grid-template-columns:1fr}}
+@media(max-width:880px){.screen{padding-block-start:max(72px, calc(var(--win-nav-minimal-toggle-row-height, 82px) + 2px))}}
+.tile-inner>div:last-child{min-height:60px}
+.tile-inner h2,.panel h2{font-weight:600}
+
+/* Keep the illustration centered independently of native chrome and status text. */
+body:has(>#security-startup:not([data-ready]))>#app{interactivity:inert}
+#security-startup{position:fixed;inset:0;z-index:2147483647;background:#f3f3f3;color:#1a1a1a;opacity:1;transition:opacity 167ms linear}
+/* System appearance is independent of the application's saved theme. */
+@media(prefers-color-scheme:dark){#security-startup{background:#202020;color:#fff}}
+#security-startup>img{position:absolute;top:calc(50% + var(--startup-center-y, 0px));left:calc(50% + var(--startup-center-x, 0px));transform:translate(-50%,-50%);display:block;width:96px;height:96px;object-fit:contain}
+#security-startup[data-center-pending]>img{visibility:hidden}
+#security-startup>p{position:absolute;top:calc(50% + var(--startup-center-y, 0px) + 65px);inset-inline:16px;margin:0;text-align:center}
+#security-startup[data-ready]{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#security-startup{transition:none}}
+@media(forced-colors:active){html #security-startup{background:Canvas;color:CanvasText}}
+
+
+.operation-status{grid-column:1/-1}
+
+.threat-row{border-top:1px solid var(--stroke);margin-top:12px;padding-top:12px;overflow-wrap:anywhere}
+
+.firewall-form{display:grid;gap:8px;padding:8px 0;justify-items:start}.profile-list{overflow-wrap:anywhere}
+
+.ui-copy.win-text-block{font:inherit;color:inherit;overflow-wrap:anywhere}
+h2>.ui-copy{min-width:0}
+.detail-scroll{min-width:0;max-width:100%;margin:6px 0}
+.detail-scroll .win-scroll-viewer-viewport{overscroll-behavior:contain}
+.detail-scroll .scrollbar-track{background:transparent!important;border-color:transparent!important}
+.rule-copy.win-text-block{white-space:pre-wrap!important;padding-inline-end:14px}
+.profile-list{padding-inline-end:14px}
+
+/* The inline desktop pane stays transparent; the Minimal flyout keeps
+   the library's own acrylic pane and shadow. */
+.shell{
+  --NavigationViewContentBackground:transparent;
+  --NavigationViewContentGridBorderBrush:transparent
+}
+.shell:not(.is-left-minimal){
+  --NavigationViewExpandedPaneBackground:transparent;
+  --NavigationViewDefaultPaneBackground:transparent
+}
+.shell > .win-nav-content,
+.shell > .win-nav-content::before,
+.shell:not(.is-left-minimal) > .win-nav-left-panel,
+.shell:not(.is-left-minimal) > .win-nav-left-panel::before,
+.shell:not(.is-left-minimal) > .win-nav-left-panel::after,
+.shell:not(.is-left-minimal) > .win-nav-left-panel > .win-nav-pane-surface,
+.shell:not(.is-left-minimal) > .win-nav-left-panel > .win-nav-pane-surface::before,
+.shell:not(.is-left-minimal) > .win-nav-left-panel > .win-nav-pane-surface::after{
+  background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important
+}
+.shell:not(.is-left-minimal) > .win-acrylic-visual,
+.shell:not(.is-left-minimal) > .win-nav-left-panel > .win-acrylic-visual,
+.shell:not(.is-left-minimal) > .win-nav-left-panel > .win-nav-pane-surface > .win-acrylic-visual,
+.shell:not(.is-left-minimal) > .win-nav-shadow-caster{display:none!important}
+
+.profile-reason{display:block;margin-block-start:2px;color:var(--TextFillColorSecondaryBrush)}
+.profile-edit-row{overflow-wrap:anywhere;padding-block:4px}.profile-edit-row .win-btn{margin-inline-start:8px;max-width:100%}
+
+.preference-options{display:grid;gap:3px;margin:0 0 14px;justify-items:start}
+
+.history-filter{max-inline-size:100%}
+
+
+/* Geometry for the Windows Security-style content pages; keep system surfaces. */
+.body-frame:not([data-security-page=home]){max-width:1000px}
+.body-frame:not([data-security-page=home]) .details{grid-template-columns:minmax(0,1fr) minmax(196px,26%);gap:16px}
+.body-frame:not([data-security-page=home]) .page-heading{
+  --security-page-heading-size:30px;
+}
+.body-frame:not([data-security-page=home]) .page-heading .page-title{font-size:var(--security-page-heading-size);font-weight:500;letter-spacing:0}
+.body-frame:not([data-security-page=home]) .page-heading p{font-size:15px}
+.reference-breadcrumb{--BreadcrumbBarItemThemeFontSize:var(--security-page-heading-size);font-weight:inherit}
+/* The package's inner caption and button still use the default 20px line box.
+   Let enlarged page-title text determine the row height; keep horizontal
+   clipping and the native overflow menu on narrow screens. */
+.reference-breadcrumb :is(.win-breadcrumb-layout-root,.win-breadcrumb-item-button,.win-button-content-presenter,.win-breadcrumb-item-content-presenter,.win-breadcrumb-current-item,.win-breadcrumb-item-content){
+  line-height:1.28
+}
+.reference-breadcrumb .win-breadcrumb-item-content{
+  /* TextBlock writes its default 20px line height inline. */
+  line-height:1.28!important;
+  min-block-size:1lh
+}
+.reference-card h2{margin-bottom:18px}
+.reference-card .links{margin-top:8px;gap:3px}
+.reference-card-icon{flex:none;position:relative;display:inline-grid;place-items:center;min-width:20px;height:23px}
+.reference-status-dot{position:absolute;right:-3px;bottom:-3px;background:#098521;color:#fff;border-radius:50%;display:grid;place-items:center;width:12px;height:12px;font-size:8px;font-weight:700}
+.reference-card-title>.win-hyperlink-button{font-size:inherit;font-weight:inherit}
+.reference-links .links{gap:4px}
+.sidebar .reference-card h2{margin-bottom:10px}
+.sidebar .reference-card h2:last-child,.provider-section h2:last-child{margin-bottom:0}
+.provider-detail{margin-top:-5px;min-width:0}
+.provider-content{display:grid;gap:8px;padding:12px;min-width:0}
+.provider-content>.win-btn{justify-self:end}
+.reference-report{list-style:none;padding:0;margin:6px 0 12px}
+.reference-report li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--stroke)}
+.reference-health-ok{color:#0c9a3a}
+.report-summary{color:var(--secondary)!important;font-size:13px!important}
+.reference-history-toolbar{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.reference-history-label{display:flex;align-items:center;gap:10px;margin-block:6px;max-width:100%;min-width:0}
+.reference-history-label>.win-font-icon{color:var(--HyperlinkButtonForeground)}
+.reference-history-details{display:grid;justify-items:start;gap:6px;padding:10px}
+.notification-choices{margin-block:12px}
+@media(max-width:1060px){.body-frame:not([data-security-page=home]) .details{grid-template-columns:1fr}}
+@media(max-width:520px){.body-frame:not([data-security-page=home]) .page-heading{--security-page-heading-size:24px}.reference-card h2{margin-bottom:12px}}
+.reference-exclusions{margin-block-start:0}
+.reference-exclusion-row{min-width:0;overflow-wrap:anywhere}
+.reference-exclusions .win-btn>.win-button-content{gap:6px}
+@media(min-width:1061px){.body-frame:not([data-security-page=home]) .page-heading{margin-block-end:16px}}
+
+/* Verified, semantic Microsoft vectors for page-owned symbols. */
+.security-icon{display:inline-block;flex:none;vertical-align:middle}
+.tile-icon .security-icon{color:inherit}
+.reference-status-dot .security-icon{flex:none}
+@media(forced-colors:active){.reference-status-dot,.badge{background:Canvas;color:CanvasText;border:1px solid CanvasText}}

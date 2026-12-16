@@ -1,0 +1,16 @@
+node_modules/
+dist/
+release/
+*.deb
+*.tgz
+*.zip
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+*.key
+*.crt
+scan-history.json
